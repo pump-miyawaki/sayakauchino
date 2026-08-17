@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>うちのさやか｜にゃんでも相談室 - 心理カウンセラー・中小企業経営コンサルタント</title>
+<meta name="description" content="うちのさやか（内野さやか）｜にゃんでも相談室代表。心理カウンセリングと中小企業の経営支援、二つの視点で「絡まった問題」をひも解き、あなたの本来の力を現実の一歩へ。鹿児島拠点・全国オンライン対応。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@400;500;600;800&family=Noto+Sans+JP:wght@300;400;500;700&family=Bodoni+Moda:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#201E1A;
+    --ink-soft:#5C584D;
+    --ink-faint:#8B8677;
+    --paper:#F5F3EE;
+    --paper-deep:#ECE8DF;
+    --card:#FBFAF7;
+    --accent:#AF6E77;
+    --accent-deep:#8F5760;
+    --line: rgba(32,30,26,0.14);
+    --line-strong: rgba(32,30,26,0.32);
+    --ghost: rgba(32,30,26,0.045);
+    --serif:'Shippori Mincho B1', serif;
+    --sans:'Noto Sans JP', sans-serif;
+    --disp:'Bodoni Moda', serif;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-weight:300;
+    line-height:2;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; }
+  }
+
+  img,svg{ display:block; max-width:100%; }
+  a{ color:inherit; text-decoration:none; }
+  ul{ list-style:none; }
+  ::selection{ background:var(--accent); color:#fff; }
+
+  .wrap{ max-width:1160px; margin:0 auto; padding:0 32px; position:relative; z-index:2; }
+  section{ position:relative; padding:130px 0; overflow:hidden; }
+  @media (max-width:720px){ section{ padding:86px 0; } .wrap{ padding:0 22px; } }
+
+  /* ghost kanji watermark, shared pattern */
+  .ghost{
+    position:absolute; z-index:1; pointer-events:none;
+    font-family:var(--serif); font-weight:800; color:var(--ghost);
+    line-height:1; white-space:nowrap; letter-spacing:0.04em;
+    user-select:none;
+  }
+
+  /* vertical rotated label, used as section eyebrow throughout */
+  .v-label{
+    writing-mode:vertical-rl;
+    font-family:var(--disp); font-style:italic;
+    font-size:13px; letter-spacing:0.24em;
+    color:var(--ink-faint);
+    display:inline-block;
+    margin-bottom:4px;
+  }
+
+  h1,h2,h3{ font-family:var(--serif); font-weight:600; color:var(--ink); }
+  .section-head{ display:flex; align-items:flex-end; gap:22px; margin-bottom:56px; }
+  .section-head .num{ font-family:var(--disp); font-weight:600; font-size:15px; color:var(--ink-faint); writing-mode:vertical-rl; }
+  .section-title{
+    font-size:clamp(26px,3.6vw,38px);
+    line-height:1.5; letter-spacing:0.02em;
+  }
+  .lede{ font-size:16px; color:var(--ink-soft); max-width:600px; margin-bottom:52px; font-weight:300; }
+
+  /* ---- header ---- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:24px 36px;
+    background:rgba(245,243,238,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid transparent;
+    transition:border-color .4s ease;
+  }
+  header.scrolled{ border-bottom-color:var(--line); }
+  .brand{ font-family:var(--disp); font-style:italic; font-size:18px; letter-spacing:0.03em; display:flex; align-items:center; gap:9px; }
+  .brand .paw{ width:15px; height:15px; opacity:0.6; }
+  nav.desktop-nav{ display:flex; gap:38px; font-size:13.5px; letter-spacing:0.08em; font-family:var(--sans); font-weight:400; }
+  nav.desktop-nav a{ color:var(--ink-soft); transition:color .25s ease; }
+  nav.desktop-nav a:hover{ color:var(--accent-deep); }
+  @media (max-width:860px){ nav.desktop-nav{ display:none; } }
+
+  /* circle arrow link, recurring device */
+  .arrow-link{ display:inline-flex; align-items:center; gap:16px; font-size:13.5px; letter-spacing:0.04em; color:var(--ink); }
+  .arrow-link .circle{
+    width:38px; height:38px; border-radius:50%; border:1px solid var(--line-strong);
+    display:flex; align-items:center; justify-content:center; font-family:var(--disp);
+    transition:background .3s ease, color .3s ease, border-color .3s ease, transform .3s ease;
+    flex-shrink:0;
+  }
+  .arrow-link:hover .circle{ background:var(--ink); color:var(--paper); border-color:var(--ink); transform:translateX(3px); }
+
+  .btn-solid{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:16px 34px; border-radius:2px;
+    background:var(--ink); color:var(--paper);
+    font-size:13.5px; letter-spacing:0.08em;
+    transition:background .3s ease, transform .3s ease;
+  }
+  .btn-solid:hover{ background:var(--accent-deep); transform:translateY(-2px); }
+
+  /* ---- hero ---- */
+  .hero{ min-height:100svh; display:flex; align-items:center; padding-top:150px; padding-bottom:70px; }
+  .hero .ghost{ font-size:min(38vw,420px); top:-4%; right:-6%; }
+  .hero-grid{ display:grid; grid-template-columns:1fr 380px; gap:64px; align-items:center; }
+  @media (max-width:980px){ .hero-grid{ grid-template-columns:1fr; } }
+
+  .hero-eyebrow{ font-size:13px; color:var(--ink-soft); letter-spacing:0.1em; margin-bottom:22px; }
+  .hero-name{ margin-bottom:26px; }
+  .hero-name .en{
+    display:block; font-family:var(--disp); font-style:italic; font-weight:500;
+    font-size:clamp(40px,5.6vw,66px); letter-spacing:0.01em; line-height:1.1;
+  }
+  .hero-name .jp{
+    display:block; font-family:var(--serif); font-size:clamp(15px,1.6vw,18px);
+    letter-spacing:0.32em; color:var(--ink-soft); margin-top:12px;
+  }
+  .hero .roles{ font-size:13px; color:var(--ink-faint); letter-spacing:0.05em; margin-bottom:34px; }
+  .hero .roles span:not(:last-child)::after{ content:" ／ "; color:var(--line-strong); }
+  .hero .catch{
+    font-family:var(--serif); font-size:clamp(19px,2.1vw,24px); color:var(--ink);
+    line-height:1.9; margin-bottom:38px; max-width:520px;
+  }
+  .cta-row{ display:flex; align-items:center; gap:34px; flex-wrap:wrap; }
+
+  .hero-photo-col{ position:relative; }
+  .hero-photo{
+    position:relative; aspect-ratio:3/4; border-radius:2px; overflow:hidden;
+    background:var(--paper-deep);
+  }
+  .hero-photo img{ width:100%; height:100%; object-fit:cover; object-position:center 18%; }
+  .hero-vtext{
+    writing-mode:vertical-rl; font-family:var(--serif); font-size:14px;
+    color:var(--ink-soft); letter-spacing:0.28em; line-height:2.3;
+    position:absolute; left:-46px; top:0; bottom:0; display:flex; align-items:center;
+  }
+  @media (max-width:980px){ .hero-vtext{ display:none; } }
+  @media (max-width:600px){ .hero-photo-col{ max-width:280px; margin:0 auto; } }
+
+  /* ---- about ---- */
+  #about .ghost{ font-size:min(24vw,260px); bottom:-10%; left:-4%; }
+  .about-grid{ display:grid; grid-template-columns:0.72fr 1.28fr; gap:74px; align-items:start; }
+  @media (max-width:900px){ .about-grid{ grid-template-columns:1fr; gap:44px; } }
+  .about-photo{ position:relative; aspect-ratio:4/5; overflow:hidden; border-radius:2px; }
+  .about-photo img{ width:100%; height:100%; object-fit:cover; object-position:top center; }
+
+  .tag-row{ display:flex; flex-wrap:wrap; gap:9px; margin-bottom:34px; }
+  .tag{ font-size:12px; letter-spacing:0.03em; padding:6px 14px; border:1px solid var(--line-strong); color:var(--ink-soft); }
+
+  .about-lead{ font-family:var(--serif); font-size:21px; line-height:1.95; color:var(--ink); margin-bottom:34px; }
+  .about-body p{ margin-bottom:24px; color:var(--ink-soft); font-size:15px; font-weight:300; }
+  .pull-quote{
+    font-family:var(--serif); font-size:19px; color:var(--accent-deep);
+    padding:6px 0 6px 28px; border-left:1px solid var(--accent);
+    margin:32px 0; line-height:1.9;
+  }
+
+  /* ---- mission/vision/value ---- */
+  .mvv{ background:var(--ink); color:var(--paper); }
+  .mvv .v-label, .mvv .section-head .num{ color:#8f8a7d; }
+  .mvv .ghost{ color:rgba(255,255,255,0.035); font-size:min(30vw,320px); top:-8%; right:-4%; }
+  .mvv-grid{ display:grid; grid-template-columns:1fr 1fr; gap:60px; margin-bottom:80px; }
+  @media (max-width:760px){ .mvv-grid{ grid-template-columns:1fr; gap:44px; } }
+  .mvv-card .label{ font-family:var(--disp); font-style:italic; font-size:14px; letter-spacing:0.12em; color:#c9a3a8; margin-bottom:16px; }
+  .mvv-card h3{ color:var(--paper); font-size:23px; line-height:1.75; margin-bottom:20px; font-weight:500; }
+  .mvv-card p{ color:#b9b5a9; font-size:14px; line-height:2; font-weight:300; }
+
+  .value-row{ display:grid; grid-template-columns:repeat(3,1fr); border-top:1px solid rgba(255,255,255,0.14); }
+  @media (max-width:760px){ .value-row{ grid-template-columns:1fr; } }
+  .value-item{ padding:36px 30px 0; border-right:1px solid rgba(255,255,255,0.14); }
+  .value-item:last-child{ border-right:none; }
+  @media (max-width:760px){ .value-item{ border-right:none; border-bottom:1px solid rgba(255,255,255,0.14); padding-bottom:30px; } }
+  .value-item .vno{ font-family:var(--disp); font-style:italic; font-size:13px; color:#c9a3a8; display:block; margin-bottom:16px; }
+  .value-item h4{ font-family:var(--serif); font-weight:500; font-size:17px; color:var(--paper); margin-bottom:12px; }
+  .value-item p{ font-size:13px; color:#a19c8f; line-height:1.95; font-weight:300; }
+
+  /* ---- story ---- */
+  #story .ghost{ font-size:min(26vw,280px); top:-6%; right:-4%; }
+  .story-line{ position:relative; padding-left:0; border-top:1px solid var(--line); }
+  .story-step{ display:grid; grid-template-columns:110px 1fr; gap:30px; padding:38px 0; border-bottom:1px solid var(--line); }
+  @media (max-width:640px){ .story-step{ grid-template-columns:1fr; gap:10px; } }
+  .story-step .stage{ font-family:var(--disp); font-style:italic; font-size:14px; color:var(--ink-faint); letter-spacing:0.05em; }
+  .story-step h4{ font-family:var(--serif); font-size:18px; margin-bottom:10px; font-weight:500; }
+  .story-step p{ color:var(--ink-soft); font-size:14px; max-width:620px; font-weight:300; }
+
+  /* ---- fields (numbered, reference-style) ---- */
+  #fields .ghost{ font-size:min(24vw,260px); bottom:-14%; left:-5%; }
+  .field-list{ border-top:1px solid var(--line); }
+  .field-row{
+    display:grid; grid-template-columns:90px 1fr; gap:36px;
+    padding:46px 0; border-bottom:1px solid var(--line);
+  }
+  @media (max-width:700px){ .field-row{ grid-template-columns:56px 1fr; gap:20px; } }
+  .field-row .fnum{ font-family:var(--disp); font-weight:600; font-size:52px; color:var(--ink); line-height:1; opacity:0.9; }
+  @media (max-width:700px){ .field-row .fnum{ font-size:36px; } }
+  .field-row h3{ font-size:19px; margin-bottom:14px; font-weight:500; }
+  .field-row p{ font-size:14px; color:var(--ink-soft); max-width:640px; margin-bottom:20px; font-weight:300; }
+  .field-row.soon{ opacity:0.55; }
+
+  /* ---- services ---- */
+  #services .ghost{ font-size:min(24vw,260px); top:-10%; right:-6%; }
+  .svc-table{ display:flex; flex-direction:column; border-top:1px solid var(--line); }
+  .svc-row{
+    display:grid; grid-template-columns:1.3fr 0.9fr 2fr auto;
+    gap:24px; align-items:center; padding:28px 4px; border-bottom:1px solid var(--line);
+  }
+  @media (max-width:800px){ .svc-row{ grid-template-columns:1fr; gap:8px; padding:24px 4px; } }
+  .svc-row h4{ font-family:var(--serif); font-size:16.5px; font-weight:500; }
+  .svc-row .price{ font-family:var(--disp); font-style:italic; color:var(--accent-deep); font-size:16px; }
+  .svc-row .price .unit{ font-family:var(--sans); font-style:normal; font-size:11.5px; color:var(--ink-faint); }
+  .svc-row .desc{ font-size:13px; color:var(--ink-soft); line-height:1.85; font-weight:300; }
+  .svc-row a.svc-link{ font-size:12px; letter-spacing:0.04em; border-bottom:1px solid var(--line-strong); padding-bottom:2px; white-space:nowrap; justify-self:end; }
+  @media (max-width:800px){ .svc-row a.svc-link{ justify-self:start; margin-top:4px; } }
+
+  /* ---- achievements ---- */
+  #achievements .ghost{ font-size:min(24vw,260px); bottom:-12%; left:-4%; }
+  .ach-grid{ display:grid; grid-template-columns:repeat(3,1fr); border-top:1px solid var(--line); }
+  @media (max-width:800px){ .ach-grid{ grid-template-columns:1fr; } }
+  .ach-card{ padding:38px 30px 0; border-right:1px solid var(--line); }
+  .ach-card:last-child{ border-right:none; }
+  @media (max-width:800px){ .ach-card{ border-right:none; border-bottom:1px solid var(--line); padding-bottom:30px; } }
+  .ach-card h4{ font-family:var(--serif); font-size:16.5px; font-weight:500; margin-bottom:18px; }
+  .ach-card ul li{ font-size:13.5px; color:var(--ink-soft); line-height:1.95; margin-bottom:16px; position:relative; padding-left:16px; font-weight:300; }
+  .ach-card ul li::before{ content:"—"; position:absolute; left:0; color:var(--accent); }
+
+  /* ---- voices ---- */
+  #voices .ghost{ font-size:min(28vw,300px); top:-8%; right:-8%; }
+  .voice-scroll{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
+  @media (max-width:900px){ .voice-scroll{ grid-template-columns:1fr; } }
+  .voice-card{ background:var(--card); padding:38px 30px; }
+  .voice-card .qmark{ font-family:var(--disp); font-style:italic; font-size:40px; color:var(--accent); line-height:1; margin-bottom:14px; }
+  .voice-card p.comment{ font-size:14px; line-height:2; color:var(--ink-soft); margin-bottom:24px; font-weight:300; }
+  .voice-card .meta{ font-size:12px; color:var(--ink-faint); letter-spacing:0.03em; }
+  .voice-card .meta .svc{ display:block; color:var(--accent-deep); margin-top:4px; }
+
+  /* ---- media ---- */
+  .media-grid{ display:grid; grid-template-columns:1.1fr 0.9fr; gap:50px; align-items:start; }
+  @media (max-width:860px){ .media-grid{ grid-template-columns:1fr; } }
+  .video-frame{ position:relative; width:100%; aspect-ratio:16/9; overflow:hidden; background:#000; }
+  .video-frame iframe{ width:100%; height:100%; border:0; }
+  .media-links{ display:flex; flex-direction:column; }
+  .media-link{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:22px 4px; border-bottom:1px solid var(--line);
+  }
+  .media-link .lbl{ font-family:var(--serif); font-size:15.5px; display:block; }
+  .media-link .sub{ display:block; font-size:11.5px; color:var(--ink-faint); margin-top:3px; }
+
+  /* ---- sns ---- */
+  .sns-grid{ display:grid; grid-template-columns:repeat(4,1fr); border:1px solid var(--line); }
+  @media (max-width:820px){ .sns-grid{ grid-template-columns:repeat(2,1fr); } }
+  .sns-item{ padding:24px 22px; border-right:1px solid var(--line); border-bottom:1px solid var(--line); transition:background .25s ease; }
+  .sns-item:hover{ background:var(--card); }
+  .sns-item:nth-child(4n){ border-right:none; }
+  @media (max-width:820px){ .sns-item:nth-child(2n){ border-right:none; } .sns-item:nth-child(4n){ border-right:1px solid var(--line); } .sns-item:nth-child(2n){ border-right:none !important; } }
+  .sns-item .platform{ font-family:var(--disp); font-style:italic; font-size:11.5px; color:var(--ink-faint); letter-spacing:0.04em; display:block; margin-bottom:8px; }
+  .sns-item .handle{ font-size:13.5px; }
+
+  /* ---- faq ---- */
+  .faq-item{ border-bottom:1px solid var(--line); }
+  .faq-q{ display:flex; align-items:center; justify-content:space-between; gap:20px; padding:28px 4px; cursor:pointer; font-family:var(--serif); font-size:16px; }
+  .faq-q .cat{ font-family:var(--disp); font-style:italic; font-size:11.5px; color:var(--ink-faint); display:block; margin-bottom:6px; letter-spacing:0.04em; }
+  .faq-q .plus{ font-size:20px; color:var(--accent-deep); transition:transform .3s ease; flex-shrink:0; font-family:var(--sans); font-weight:300; }
+  .faq-item.open .plus{ transform:rotate(45deg); }
+  .faq-a{ max-height:0; overflow:hidden; transition:max-height .4s ease; }
+  .faq-a p{ padding:0 4px 28px; font-size:14px; color:var(--ink-soft); line-height:2.1; white-space:pre-line; font-weight:300; }
+
+  /* ---- contact ---- */
+  .contact{ background:var(--ink); color:var(--paper); }
+  .contact .v-label, .contact .section-head .num{ color:#8f8a7d; }
+  .contact .lede{ color:#b9b5a9; }
+  .contact-top{ display:grid; grid-template-columns:1fr 220px; gap:40px; align-items:center; margin-bottom:70px; }
+  @media (max-width:760px){ .contact-top{ grid-template-columns:1fr; } }
+  .envelope{ width:100%; }
+  .envelope path{ stroke:rgba(255,255,255,0.35); fill:none; stroke-width:1; }
+  .contact-cards{ display:grid; grid-template-columns:1fr 1fr; gap:1px; background:rgba(255,255,255,0.14); }
+  @media (max-width:760px){ .contact-cards{ grid-template-columns:1fr; } }
+  .contact-card{ background:#2a2823; padding:40px 34px; display:flex; flex-direction:column; gap:18px; }
+  .contact-card .en{ font-family:var(--disp); font-style:italic; color:#c9a3a8; font-size:14px; letter-spacing:0.08em; }
+  .contact-card h3{ color:var(--paper); font-size:21px; font-weight:500; }
+  .contact-card p{ font-size:13px; color:#b9b5a9; line-height:1.95; flex-grow:1; font-weight:300; }
+  .contact-card .btn-solid{ align-self:flex-start; background:var(--paper); color:var(--ink); }
+  .contact-card .btn-solid:hover{ background:var(--accent); color:#fff; }
+
+  /* ---- footer ---- */
+  footer{ padding:56px 0 40px; border-top:1px solid var(--line); }
+  .footer-grid{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px; }
+  .footer-nav{ display:flex; gap:24px; flex-wrap:wrap; font-size:12.5px; color:var(--ink-soft); }
+  .footer-copy{ font-size:12px; color:var(--ink-faint); font-family:var(--disp); font-style:italic; }
+
+  .reveal{ opacity:0; transform:translateY(22px); transition:opacity .8s ease, transform .8s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+  a:focus-visible, button:focus-visible{ outline:2px solid var(--accent-deep); outline-offset:3px; }
+</style>
+</head>
+<body>
+
+<header id="site-header">
+  <a href="#top" class="brand">
+    <svg class="paw" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M4 14C4 11 6 9 8 9C10 9 11 11.5 11 14C11 16.5 9.5 18 7.5 18C5.5 18 4 16.5 4 14Z" stroke="currentColor" stroke-width="1.3"/>
+      <circle cx="5" cy="6.5" r="1.4" stroke="currentColor" stroke-width="1.1"/>
+      <circle cx="9.5" cy="4.6" r="1.4" stroke="currentColor" stroke-width="1.1"/>
+    </svg>
+    Nyandemo Soudanshitsu
+  </a>
+  <nav class="desktop-nav">
+    <a href="#about">About</a>
+    <a href="#fields">Fields</a>
+    <a href="#services">Services</a>
+    <a href="#voices">Voices</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <span class="ghost">結</span>
+    <div class="wrap hero-grid">
+      <div>
+        <p class="hero-eyebrow">心理と経営、ふたつの言葉を紡ぐシゴト</p>
+        <div class="hero-name">
+          <span class="en">Sayaka Uchino</span>
+          <span class="jp">う ち の さ や か</span>
+        </div>
+        <p class="roles"><span>心理カウンセラー</span><span>中小企業経営コンサルタント</span><span>にゃんでも相談室 代表</span></p>
+        <p class="catch">「話すとスッキリする」を仕事にしています。悩みの本質にアプローチし、人と事業の可能性をひらく。</p>
+        <div class="cta-row">
+          <a href="#contact" class="btn-solid">公式LINEで相談する</a>
+          <a href="#fields" class="arrow-link">事業を見る<span class="circle">↓</span></a>
+        </div>
+      </div>
+
+      <div class="hero-photo-col reveal">
+        <p class="hero-vtext">悩みをひも解き、次の一歩へ</p>
+        <div class="hero-photo">
+          <img src="images/portrait-03.jpg" alt="うちのさやか（にゃんでも相談室 代表）ポートレート">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section id="about">
+    <span class="ghost">本音</span>
+    <div class="wrap about-grid">
+      <div class="reveal">
+        <div class="about-photo">
+          <img src="images/portrait-01.jpg" alt="うちのさやか プロフィール写真">
+        </div>
+      </div>
+
+      <div class="reveal">
+        <span class="v-label">About</span>
+        <div class="tag-row">
+          <span class="tag">心理カウンセリング</span>
+          <span class="tag">中小企業経営支援</span>
+          <span class="tag">バウンダリー</span>
+          <span class="tag">鹿児島・全国オンライン</span>
+        </div>
+        <p class="about-lead">複雑に絡まった心と経営の問題をひも解き、その人が本来持っている力を、現実を動かす一歩につなげます。</p>
+
+        <div class="about-body">
+          <p>一見すると、心理カウンセリングと経営コンサルティングは、別の仕事に見えるかもしれません。でも、私がしていることはいつも同じです。複雑に絡まった心や経営の問題をひも解き、その人が本来持っている力を、現実を動かす一歩につなげること。</p>
+          <p>私自身、自分の可能性を信じきれなかった時期がありました。そんな私を、経歴や肩書きではなく、ありのままの私、ただただ必死に生きている私を見て、可能性を信じてくれた人がいました。</p>
+          <div class="pull-quote">
+            「幸せになりなさい」<br>「出資するから、やりたいことにチャレンジしなさい」
+          </div>
+          <p>けれど当時の私は、その言葉を受け取り切れず、自信もなく、せっかく与えてもらったチャンスを断りました。信じてもらえた嬉しさと、踏み出せなかった悔しさ。その経験が、今の私の原点です。</p>
+          <p>だから私は、私を信じてくれたその方のように、目の前の誰かが自分を信じられず、迷っている時に、その人自身の可能性を、その人以上に信じられる存在でありたいと思っています。</p>
+          <p>ただ励ますのではなく、心の奥にある本音を見つけ、課題を整理し、「あなたならできる」を現実に変えるところまで伴走します。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MISSION / VISION / VALUE ================= -->
+  <section class="mvv">
+    <span class="ghost">環</span>
+    <div class="wrap">
+      <span class="v-label reveal">Mission &amp; Vision</span>
+      <div class="mvv-grid">
+        <div class="mvv-card reveal">
+          <span class="label">Mission</span>
+          <h3>悩みの本質にアプローチし、人と事業が本来の力を発揮できる状態をつくる。</h3>
+          <p>人が自分の気持ちを置き去りにせず、同時に現実からも逃げずに生きられるようにすること。経営者や働く人が、無理や我慢だけに頼らず、持てる力を発揮できる組織を増やすこと。対話・心理支援・経営支援を通して、個人と地域の豊かさが循環する土台をつくります。</p>
+        </div>
+        <div class="mvv-card reveal">
+          <span class="label">Vision</span>
+          <h3>自分も周りも大切にしながら、豊かに挑戦できる社会へ。</h3>
+          <p>強さか優しさか、仕事か幸せか、自分か相手か。どちらか一方を犠牲にするのではなく、境界線を持ちながら社会に暮らす皆が、共に豊かになる選択肢を広げたい。地元鹿児島から、日本の働き方・人間関係・地域経済を創造し、ワクワクと共に元気にしていきます。</p>
+        </div>
+      </div>
+
+      <div class="value-row reveal">
+        <div class="value-item">
+          <span class="vno">01</span>
+          <h4>本音・本質を大切にする</h4>
+          <p>言葉の奥にある感情や願い、その根っことなる本音や本質を捉えます。安心して本音を話せる関係を大切にします。</p>
+        </div>
+        <div class="value-item">
+          <span class="vno">02</span>
+          <h4>可能性を信じる</h4>
+          <p>人や組織や社会の持つ可能性を信じ、次の一歩まで伴走します。</p>
+        </div>
+        <div class="value-item">
+          <span class="vno">03</span>
+          <h4>一歩動かす</h4>
+          <p>気づきだけで終わらせず、心や経営の課題を整理し、具体的な行動や仕組みにつなげます。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STORY ================= -->
+  <section id="story">
+    <span class="ghost">道</span>
+    <div class="wrap">
+      <span class="v-label reveal">Story</span>
+      <h2 class="section-title reveal" style="margin-bottom:50px;">ここに至るまで</h2>
+      <div class="story-line reveal">
+        <div class="story-step">
+          <span class="stage">Origin</span>
+          <div>
+            <h4>鹿児島から、福岡の大学へ</h4>
+            <p>鹿児島県出身。地元の県立高校を卒業後、福岡の4年制大学へ進学しました。</p>
+          </div>
+        </div>
+        <div class="story-step">
+          <span class="stage">Experience</span>
+          <div>
+            <h4>さまざまな業界で、経営の実務を積む</h4>
+            <p>飲食店、教育、製造業、税理士事務所、食品会社など、さまざまな業界と立場を経験。経理・財務、人材採用、組織運営、業務改善、IT・DXなど、経営に関わる実務に幅広く携わりました。</p>
+          </div>
+        </div>
+        <div class="story-step">
+          <span class="stage">Turning point</span>
+          <div>
+            <h4>心理と経営、二つの支援へ</h4>
+            <p>自身の人生経験や心理学の学びを生かし、心理カウンセリングと中小企業の経営支援を始めました。</p>
+          </div>
+        </div>
+        <div class="story-step">
+          <span class="stage">Now</span>
+          <div>
+            <h4>にゃんでも相談室として</h4>
+            <p>「にゃんでも相談室」の屋号で、個人向けカウンセリング、経営者支援、企業研修、地域・教育プロジェクト、アロマトリートメント事業や商品開発に取り組んでいます。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FIELDS ================= -->
+  <section id="fields">
+    <span class="ghost">事業</span>
+    <div class="wrap">
+      <span class="v-label reveal">Fields</span>
+      <h2 class="section-title reveal" style="margin-bottom:20px;">現在取り組んでいる事業</h2>
+      <p class="lede reveal">心理と経営、二つの視点から、個人にも組織にも伴走しています。</p>
+
+      <div class="field-list reveal">
+        <div class="field-row">
+          <span class="fnum">01</span>
+          <div>
+            <h3>個人向け心理カウンセリング</h3>
+            <p>思考と感情の不一致、恋愛・夫婦・親子関係、AC・共依存、バウンダリー等、人生における様々な悩みについて対話を中心に、価値観の書き換えやトラウマ解消、インナーチャイルドセラピーなど様々な手法で整理します。独自のバウンダリーメソッド®では、心理講座をベースに思考・行動習慣の見直しを行い、心の安定と本来の生きる力を取り戻すことを目的としています。</p>
+            <a class="arrow-link" href="https://nutty2030.com/price-reserve/" target="_blank" rel="noopener">予約・詳細を見る<span class="circle">→</span></a>
+          </div>
+        </div>
+        <div class="field-row">
+          <span class="fnum">02</span>
+          <div>
+            <h3>経営コンサルティング</h3>
+            <p>経営者の壁打ち、財務・経理、採用、組織、業務改善、DX、Web集客、新規事業などを支援します。</p>
+            <a class="arrow-link" href="https://nutty2030.com/related-business/management-counseling/" target="_blank" rel="noopener">詳細を見る<span class="circle">→</span></a>
+          </div>
+        </div>
+        <div class="field-row">
+          <span class="fnum">03</span>
+          <div>
+            <h3>企業向け研修・カウンセリング</h3>
+            <p>組織づくり、コミュニケーション、メンタルケア、経営入門、DX、AI、業務効率化・生産性向上、マーケティング支援等を扱います。</p>
+          </div>
+        </div>
+        <div class="field-row">
+          <span class="fnum">04</span>
+          <div>
+            <h3>地域・教育プロジェクト</h3>
+            <p>保護者座談会、子どもの居場所づくり、ビジネスキャンプ、地域事業者の広報・集客支援、NPO法人や公益財団法人の運営アドバイス・支援など。</p>
+          </div>
+        </div>
+        <div class="field-row soon">
+          <span class="fnum">05</span>
+          <div>
+            <h3>アロマトリートメント</h3>
+            <p>今後サービス展開予定です。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SERVICES ================= -->
+  <section id="services">
+    <span class="ghost">料金</span>
+    <div class="wrap">
+      <span class="v-label reveal">Services</span>
+      <h2 class="section-title reveal" style="margin-bottom:50px;">サービス一覧</h2>
+
+      <div class="svc-table reveal">
+        <div class="svc-row">
+          <h4>単発カウンセリング</h4>
+          <span class="price">¥25,000<span class="unit"> / 90分</span></span>
+          <span class="desc">今の悩みや感情を整理し、次の一歩を見つけます。</span>
+          <a class="svc-link" href="https://nutty2030.com/price-reserve/" target="_blank" rel="noopener">予約する</a>
+        </div>
+        <div class="svc-row">
+          <h4>継続カウンセリング</h4>
+          <span class="price">¥150,000<span class="unit"> / 全6回</span></span>
+          <span class="desc">90分（30分の講座含む）×6回＋LINEサポート。半年を目安に根本的な変化を支援します。</span>
+          <a class="svc-link" href="https://nutty2030.com/price-reserve/" target="_blank" rel="noopener">予約する</a>
+        </div>
+        <div class="svc-row">
+          <h4>経営相談</h4>
+          <span class="price">¥30,000<span class="unit"> / 90分</span></span>
+          <span class="desc">経営課題と経営者自身の悩みを同時に整理します。（レポート付き）</span>
+          <a class="svc-link" href="https://nutty2030.com/related-business/management-counseling/" target="_blank" rel="noopener">詳細を見る</a>
+        </div>
+        <div class="svc-row">
+          <h4>継続コンサルティング</h4>
+          <span class="price">¥100,000<span class="unit"> / 月額</span></span>
+          <span class="desc">90分×月1回・6カ月。その他、内容に応じて応相談。</span>
+          <a class="svc-link" href="https://nutty2030.com/related-business/management-counseling/" target="_blank" rel="noopener">詳細を見る</a>
+        </div>
+        <div class="svc-row">
+          <h4>単発コンサルティング（訪問）</h4>
+          <span class="price">¥80,000〜<span class="unit"> / 半日</span></span>
+          <span class="desc">実際に現場を見ながら課題整理と改善提案を行います。会議ファシリテーター、幹部会議への出席、現場分析、ヒアリングなど。1日は¥160,000。</span>
+          <a class="svc-link" href="https://nutty2030.com/related-business/management-counseling/" target="_blank" rel="noopener">詳細を見る</a>
+        </div>
+        <div class="svc-row">
+          <h4>企業研修・セミナー</h4>
+          <span class="price">応相談</span>
+          <span class="desc">内容・人数・時間に応じて、個別にお見積もりします。</span>
+          <a class="svc-link" href="#contact">相談する</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ACHIEVEMENTS ================= -->
+  <section id="achievements">
+    <span class="ghost">実績</span>
+    <div class="wrap">
+      <span class="v-label reveal">Achievements</span>
+      <h2 class="section-title reveal" style="margin-bottom:50px;">実績</h2>
+
+      <div class="ach-grid reveal">
+        <div class="ach-card">
+          <h4>飲食店・事務所支援</h4>
+          <ul>
+            <li>飲食店のWeb導線整備により赤字から黒字化・売上向上</li>
+            <li>会計事務所の採用・教育・仕組み化を支援し、スタッフ6名体制から30名規模へ。定着率の向上。</li>
+          </ul>
+        </div>
+        <div class="ach-card">
+          <h4>製造業・組織支援</h4>
+          <ul>
+            <li>安全衛生委員会の立ち上げ、職場巡回、メンタルチェック、業務改善提案の仕組みづくりを支援</li>
+          </ul>
+        </div>
+        <div class="ach-card">
+          <h4>創業・融資支援</h4>
+          <ul>
+            <li>無形サービスでの創業支援。起業時に事業計画の具体化を支援し、700万円の創業融資調達につながった事例</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= VOICES ================= -->
+  <section id="voices">
+    <span class="ghost">声</span>
+    <div class="wrap">
+      <span class="v-label reveal">Voices</span>
+      <h2 class="section-title reveal" style="margin-bottom:50px;">お客様の声</h2>
+
+      <div class="voice-scroll reveal">
+        <div class="voice-card">
+          <div class="qmark">"</div>
+          <p class="comment">最後まで諦めずに向き合ってもらえたことで、自分のやりたいことを優先でき、日々「幸せだな」と感じる時間が増えました。</p>
+          <div class="meta">S様・30代・九州<span class="svc">こころのカウンセリング</span></div>
+        </div>
+        <div class="voice-card">
+          <div class="qmark">"</div>
+          <p class="comment">とりとめのない話を簡潔にまとめ、要点を返してもらえたことで問題を深く認識でき、冷静になれました。押しつけがましさがなく、信頼できます。</p>
+          <div class="meta">40代・男性<span class="svc">こころのカウンセリング</span></div>
+        </div>
+        <div class="voice-card">
+          <div class="qmark">"</div>
+          <p class="comment">的確な質問で、何が問題で何が苦しさの原因なのかが明確になりました。要望にもきちんと対応してもらえ、安心して受けられました。</p>
+          <div class="meta">50代・主婦<span class="svc">バウンダリーカウンセリング</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MEDIA (Blog / Video) ================= -->
+  <section id="media">
+    <div class="wrap media-grid">
+      <div class="reveal">
+        <span class="v-label">Video</span>
+        <h2 class="section-title" style="margin:16px 0 28px;">動画で伝えていること</h2>
+        <div class="video-frame">
+          <iframe src="https://www.youtube.com/embed/IMutLX306NI" title="うちのさやか 紹介動画" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <span class="v-label">Read &amp; Listen</span>
+        <div class="media-links" style="margin-top:16px;">
+          <a class="media-link" href="https://nutty2030.com/blog/" target="_blank" rel="noopener">
+            <span><span class="lbl">Blog</span><span class="sub">nutty2030.com/blog</span></span>
+            <span class="arrow-link"><span class="circle">→</span></span>
+          </a>
+          <a class="media-link" href="https://note.com/nyandemosoudan/" target="_blank" rel="noopener">
+            <span><span class="lbl">note</span><span class="sub">@nyandemosoudan</span></span>
+            <span class="arrow-link"><span class="circle">→</span></span>
+          </a>
+          <a class="media-link" href="https://youtube.com/channel/UCB3O9moL-OGlozWGsNPLegw" target="_blank" rel="noopener">
+            <span><span class="lbl">YouTube</span><span class="sub">にゃんでも相談室 チャンネル</span></span>
+            <span class="arrow-link"><span class="circle">→</span></span>
+          </a>
+          <a class="media-link" href="https://stand.fm/episodes/68c54523b2a8c822d581f328" target="_blank" rel="noopener">
+            <span><span class="lbl">stand.fm</span><span class="sub">音声配信</span></span>
+            <span class="arrow-link"><span class="circle">→</span></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SNS ================= -->
+  <section id="sns">
+    <div class="wrap">
+      <span class="v-label reveal">Follow</span>
+      <h2 class="section-title reveal" style="margin:16px 0 40px;">SNS</h2>
+      <div class="sns-grid reveal">
+        <a class="sns-item" href="https://www.instagram.com/lollyop19" target="_blank" rel="noopener">
+          <span class="platform">Instagram — Personal</span>
+          <span class="handle">@lollyop19</span>
+        </a>
+        <a class="sns-item" href="https://www.instagram.com/cat_consulting2030" target="_blank" rel="noopener">
+          <span class="platform">Instagram — 経営コンサル</span>
+          <span class="handle">@cat_consulting2030</span>
+        </a>
+        <a class="sns-item" href="https://www.instagram.com/kokorono_boundary" target="_blank" rel="noopener">
+          <span class="platform">Instagram — バウンダリー</span>
+          <span class="handle">@kokorono_boundary</span>
+        </a>
+        <a class="sns-item" href="https://www.instagram.com/nyandemonutty2030" target="_blank" rel="noopener">
+          <span class="platform">Instagram — カウンセリング</span>
+          <span class="handle">@nyandemonutty2030</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section id="faq">
+    <div class="wrap">
+      <span class="v-label reveal">FAQ</span>
+      <h2 class="section-title reveal" style="margin:16px 0 40px;">よくある質問</h2>
+
+      <div class="reveal">
+        <div class="faq-item">
+          <div class="faq-q"><span><span class="cat">活動について</span>どこを拠点に活動していますか？</span><span class="plus">＋</span></div>
+          <div class="faq-a"><p>鹿児島市を拠点に活動しています。カウンセリングや経営相談は全国オンライン対応が可能です。</p></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q"><span><span class="cat">活動について</span>カウンセリングは対面ですか？オンラインですか？</span><span class="plus">＋</span></div>
+          <div class="faq-a"><p>基本はZoom等のオンラインです。鹿児島市周辺での対面相談は、場所と日程を相談の上で対応します（交通費・会場使用料等別途）。</p></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q"><span><span class="cat">依頼について</span>依頼の流れを教えてください。</span><span class="plus">＋</span></div>
+          <div class="faq-a"><p>まずは公式LINEまたはお問い合わせフォームからご連絡ください。内容を伺った上で、支援内容・料金・日程をご案内します。</p></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q"><span><span class="cat">依頼について</span>遠方でも講演・出張は可能ですか？</span><span class="plus">＋</span></div>
+          <div class="faq-a"><p>可能です。日程・交通費についてご相談の上で決定します。</p></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q"><span><span class="cat">料金について</span>料金はどのくらいかかりますか？</span><span class="plus">＋</span></div>
+          <div class="faq-a"><p>個人カウンセリング：90分25,000円（税込）／6回コース150,000円（税込）&#10;経営相談：90分30,000円（税込）　※半日80,000円、1日160,000円が目安&#10;経営分析：3万円（税込）〜&#10;経営支援：継続契約・スポット業務の場合は業務量に応じてお見積もり（応相談）</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section id="contact" class="contact">
+    <span class="ghost">縁</span>
+    <div class="wrap">
+      <span class="v-label reveal">Contact</span>
+      <div class="contact-top">
+        <div class="reveal">
+          <h2 class="section-title" style="margin:16px 0 20px; color:var(--paper);">お問い合わせ</h2>
+          <p class="lede">うまく説明できなくても大丈夫です。心の悩みも、経営の迷いも、まずは今気になっていることからお聞かせください。</p>
+        </div>
+        <svg class="envelope reveal" viewBox="0 0 220 150" xmlns="http://www.w3.org/2000/svg">
+          <path d="M6 20 H214 V130 H6 Z"/>
+          <path d="M6 20 L110 100 L214 20"/>
+        </svg>
+      </div>
+
+      <div class="contact-cards reveal">
+        <div class="contact-card">
+          <span class="en">Counseling</span>
+          <h3>心の相談をしたい方</h3>
+          <p>思考と感情の整理、人間関係やバウンダリーのお悩みなど。個人向けカウンセリングのご相談はこちら。</p>
+          <a class="btn-solid" href="https://lin.ee/9Ukbjh6E" target="_blank" rel="noopener">公式LINEで相談する</a>
+        </div>
+        <div class="contact-card">
+          <span class="en">Management</span>
+          <h3>経営の相談をしたい方</h3>
+          <p>経営の壁打ち、財務、採用、組織、DXなど。経営コンサルティングのご相談はこちら。</p>
+          <a class="btn-solid" href="https://lin.ee/7V292KKO" target="_blank" rel="noopener">公式LINEで相談する</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-grid">
+    <nav class="footer-nav">
+      <a href="#about">About</a>
+      <a href="#fields">Fields</a>
+      <a href="#services">Services</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <p class="footer-copy">© 2026 にゃんでも相談室</p>
+  </div>
+</footer>
+
+<script>
+  const header = document.getElementById('site-header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 20);
+  }, { passive:true });
+
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => io.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('in'));
+  }
+
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const q = item.querySelector('.faq-q');
+    const a = item.querySelector('.faq-a');
+    q.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(other => {
+        if (other !== item) {
+          other.classList.remove('open');
+          other.querySelector('.faq-a').style.maxHeight = null;
+        }
+      });
+      item.classList.toggle('open', !isOpen);
+      a.style.maxHeight = !isOpen ? a.scrollHeight + 'px' : null;
+    });
+  });
+</script>
+
+</body>
+</html>
